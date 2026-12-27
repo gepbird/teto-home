@@ -9,11 +9,11 @@
 meli.overrideAttrs (old: rec {
   pname = old.pname + "-tetos";
   # Track development commits with: nix-update -F meli-teto --version=branch
-  version = "0.8.13-unstable-2026-10-08";
+  version = "0-unstable-2026-12-27";
   src = fetchgit {
     url = "https://git.meli-email.org/meli/meli.git";
-    rev = "7cf9e3c24cd60ffadbde47abf309ae0bca52cfe9";
-    hash = "sha256-A48VXmpYOflAJL8nJAXXqG0aEjfP5ZVRa+0+EaXcc/Q=";
+    rev = "04c9ce5e33ad41876e622990799b26255c85dea4";
+    hash = "sha256-knHrlHPL49hcOwBFIhN6EpUayOtcGB4x5bmjB2hk99g=";
   };
 
   nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
@@ -26,7 +26,7 @@ meli.overrideAttrs (old: rec {
   # so changing cargoHash alone does not recreate the vendor derivation.
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit src;
-    hash = "sha256-6CdrdAvJbxnQRzhuT6DrR/DcgHvSw4UJHOoqfdtnxX0=";
+    hash = "sha256-TyXTLqJQeOBZ5KMhqx075fm7E83jynDvnxbAgqYbpj0=";
   };
 
   passthru.updateScript = [
